@@ -1,0 +1,29 @@
+spring:
+  config:
+    activate:
+      on-profile: command
+server:
+  port: 8081
+---
+spring:
+  config:
+    activate:
+      on-profile: client
+server:
+  port: 8082
+---
+spring:
+  application:
+    name:
+      gc-${spring.profiles.active}
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/cqrs
+    driver-class-name: com.mysql.jdbc.Driver
+    username: m.parsapour
+    password: Dd1234@#$_
+  jpa:
+    hibernate:
+      ddl-auto: update
+logging:
+  file:
+    name: application.log
